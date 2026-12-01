@@ -4,16 +4,13 @@ LibriSmart is a complete, production-oriented Smart Library and Campus Space Res
 
 ---
 
-## 🏛️ Project Architecture
+## Project Architecture
 
 The project is structured into two main components:
 1. **`android/`**: Modern Native Android application built with **Jetpack Compose**, **Material 3**, **MVVM**, **Kotlin Coroutines & StateFlow**, **Room Database**, **CameraX QR scanning**, and designed for strict **Google Play Store Policy compliance**.
 2. **`backend/`**: High-performance asynchronous REST API built with **FastAPI**, **SQLAlchemy 2.0**, and **PostgreSQL** (with zero-configuration SQLite support for immediate local testing).
 
 ---
-
-## 🚀 Getting Started
-
 ### 1. Android Application (`android/`)
 1. Launch **Android Studio** (Ladybug / Meerkat or newer recommended).
 2. Click **Open** and select the `c:\Users\Pallavi\Downloads\Librismart\android` folder.
@@ -48,7 +45,7 @@ The project is structured into two main components:
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 Librismart/
@@ -88,7 +85,7 @@ Librismart/
 
 ---
 
-## 🔒 Google Play Compliance Highlights
+## Google Play Compliance Highlights
 - **Target API Level**: `targetSdk = 35` (Android 15 ready).
 - **Minimal Permissions**: Only `INTERNET` and `ACCESS_NETWORK_STATE` in base config. `CAMERA` is isolated to QR scanning with user-facing runtime dialogs.
 - **Data Privacy**: No tracking SDKs, no unauthorized data access, prepared for in-app account deletion.
