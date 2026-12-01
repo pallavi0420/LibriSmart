@@ -10,40 +10,6 @@ The project is structured into two main components:
 1. **`android/`**: Modern Native Android application built with **Jetpack Compose**, **Material 3**, **MVVM**, **Kotlin Coroutines & StateFlow**, **Room Database**, **CameraX QR scanning**, and designed for strict **Google Play Store Policy compliance**.
 2. **`backend/`**: High-performance asynchronous REST API built with **FastAPI**, **SQLAlchemy 2.0**, and **PostgreSQL** (with zero-configuration SQLite support for immediate local testing).
 
----
-### 1. Android Application (`android/`)
-1. Launch **Android Studio** (Ladybug / Meerkat or newer recommended).
-2. Click **Open** and select the `c:\Users\Pallavi\Downloads\Librismart\android` folder.
-3. Android Studio will automatically recognize Gradle Version Catalogs (`libs.versions.toml`) and download necessary dependencies.
-4. Select an emulator (API 34 or 35 recommended) and click **Run 'app'** (`Shift + F10`).
-
-### 2. Backend Server (`backend/`)
-1. Open PowerShell or Terminal and navigate to the backend directory:
-   ```powershell
-   cd backend
-   ```
-2. Activate the Python virtual environment:
-   ```powershell
-   .\venv\Scripts\Activate.ps1
-   ```
-3. Install required packages:
-   ```powershell
-   pip install -r requirements.txt
-   ```
-4. Verify Phase 1 database tables and connectivity:
-   ```powershell
-   python verify_phase1.py
-   ```
-5. Run the FastAPI development server:
-   ```powershell
-   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-   ```
-6. Access interactive API documentation at:
-   - Swagger UI: `http://localhost:8000/docs`
-   - ReDoc: `http://localhost:8000/redoc`
-   - Health check: `http://localhost:8000/health`
-
----
 
 ## Repository Structure
 
