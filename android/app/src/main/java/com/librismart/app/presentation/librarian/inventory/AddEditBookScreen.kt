@@ -59,6 +59,7 @@ import com.librismart.app.core.network.NetworkResult
 import com.librismart.app.core.theme.AlertError
 import com.librismart.app.core.theme.NavyPrimary
 import com.librismart.app.core.theme.SageGreen
+import com.librismart.app.core.theme.libriSmartTextFieldColors
 import com.librismart.app.data.remote.dto.BookCreateRequestDto
 import com.librismart.app.data.remote.dto.CategoryDto
 import com.librismart.app.data.repository.BookRepository
@@ -188,7 +189,8 @@ fun AddEditBookScreen(
                     label = { Text("ISBN (e.g. 978-0134494166) *") },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(10.dp),
+                    colors = libriSmartTextFieldColors()
                 )
 
                 // Title Field
@@ -198,7 +200,8 @@ fun AddEditBookScreen(
                     label = { Text("Book Title *") },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(10.dp),
+                    colors = libriSmartTextFieldColors()
                 )
 
                 // Author Field
@@ -208,7 +211,8 @@ fun AddEditBookScreen(
                     label = { Text("Author(s) *") },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(10.dp),
+                    colors = libriSmartTextFieldColors()
                 )
 
                 // Category Dropdown
@@ -225,7 +229,8 @@ fun AddEditBookScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .menuAnchor(),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(10.dp),
+                        colors = libriSmartTextFieldColors()
                     )
 
                     ExposedDropdownMenu(
@@ -251,7 +256,8 @@ fun AddEditBookScreen(
                     label = { Text("Shelf / Rack Location (e.g. Rack B-3, Shelf 02)") },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(10.dp),
+                    colors = libriSmartTextFieldColors()
                 )
 
                 // Publisher & Edition Row
@@ -262,7 +268,8 @@ fun AddEditBookScreen(
                         label = { Text("Publisher") },
                         modifier = Modifier.weight(1f),
                         singleLine = true,
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(10.dp),
+                        colors = libriSmartTextFieldColors()
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     OutlinedTextField(
@@ -271,7 +278,8 @@ fun AddEditBookScreen(
                         label = { Text("Edition") },
                         modifier = Modifier.weight(1f),
                         singleLine = true,
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(10.dp),
+                        colors = libriSmartTextFieldColors()
                     )
                 }
 
@@ -287,7 +295,8 @@ fun AddEditBookScreen(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f),
                         singleLine = true,
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(10.dp),
+                        colors = libriSmartTextFieldColors()
                     )
 
                     Spacer(modifier = Modifier.width(16.dp))
@@ -331,7 +340,8 @@ fun AddEditBookScreen(
                         .fillMaxWidth()
                         .height(110.dp),
                     shape = RoundedCornerShape(10.dp),
-                    maxLines = 4
+                    maxLines = 4,
+                    colors = libriSmartTextFieldColors()
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))

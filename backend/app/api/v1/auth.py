@@ -15,6 +15,7 @@ from app.core.security import (
 from app.models.user import LibrarianProfile, StudentProfile, User, UserRole
 from app.models.loan import BookLoan, FineRecord, FineStatus, LoanStatus
 from app.schemas.auth import (
+    LibrarianRegisterRequest,
     LoginRequest,
     MessageResponse,
     RefreshTokenRequest,
@@ -85,6 +86,77 @@ async def register_student(
         max_borrow_limit=3,
         current_borrowed_count=0,
         is_suspended=False
+    )
+    db.add(profile)
+    await db.commit()
+
+    # 5. Generate JWT tokens
+    access_token = create_access_token(subject=user.id, role=user.role.value, email=user.email)
+    refresh_token = create_refresh_token(subject=user.id)
+
+    return TokenResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        token_type="bearer",
+        role=user.role.value,
+        user_id=user.id,
+        email=user.email,
+        full_name=payload.full_name.strip()
+    )
+
+
+@router.post(
+    "/register/librarian",
+    response_model=TokenResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Register a new librarian account"
+)
+async def register_librarian(
+    payload: LibrarianRegisterRequest,
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Registers a new librarian/staff member, creates their librarian profile,
+    and returns initial access & refresh JWT tokens with LIBRARIAN role.
+    """
+    normalized_email = payload.email.lower().strip()
+
+    # 1. Check for duplicate email
+    email_stmt = select(User).where(User.email == normalized_email)
+    existing_user = (await db.execute(email_stmt)).scalar_one_or_none()
+    if existing_user:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An account with this email address already exists."
+        )
+
+    # 2. Check for duplicate staff ID number
+    staff_stmt = select(LibrarianProfile).where(LibrarianProfile.staff_id_number == payload.staff_id_number.strip())
+    existing_staff = (await db.execute(staff_stmt)).scalar_one_or_none()
+    if existing_staff:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A staff profile with this Staff ID Number is already registered."
+        )
+
+    # 3. Create User record
+    hashed_password = get_password_hash(payload.password)
+    user = User(
+        email=normalized_email,
+        hashed_password=hashed_password,
+        role=UserRole.LIBRARIAN,
+        is_active=True,
+        is_verified=True
+    )
+    db.add(user)
+    await db.flush()
+
+    # 4. Create LibrarianProfile record
+    profile = LibrarianProfile(
+        user_id=user.id,
+        staff_id_number=payload.staff_id_number.strip(),
+        full_name=payload.full_name.strip(),
+        designation=payload.designation.strip() if payload.designation else "Librarian"
     )
     db.add(profile)
     await db.commit()

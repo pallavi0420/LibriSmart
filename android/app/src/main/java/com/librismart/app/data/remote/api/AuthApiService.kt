@@ -1,5 +1,6 @@
 package com.librismart.app.data.remote.api
 
+import com.librismart.app.data.remote.dto.LibrarianRegisterRequestDto
 import com.librismart.app.data.remote.dto.LoginRequestDto
 import com.librismart.app.data.remote.dto.MessageResponseDto
 import com.librismart.app.data.remote.dto.RefreshTokenRequestDto
@@ -22,6 +23,11 @@ interface AuthApiService {
     @POST("api/v1/auth/register")
     suspend fun register(
         @Body request: StudentRegisterRequestDto
+    ): Response<TokenResponseDto>
+
+    @POST("api/v1/auth/register/librarian")
+    suspend fun registerLibrarian(
+        @Body request: LibrarianRegisterRequestDto
     ): Response<TokenResponseDto>
 
     @POST("api/v1/auth/refresh")

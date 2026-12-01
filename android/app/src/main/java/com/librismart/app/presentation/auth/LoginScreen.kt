@@ -11,8 +11,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -65,7 +68,7 @@ import androidx.compose.ui.unit.dp
 import com.librismart.app.R
 import com.librismart.app.core.theme.AlertError
 import com.librismart.app.core.theme.NavyPrimary
-import com.librismart.app.core.theme.SageGreen
+import com.librismart.app.core.theme.libriSmartTextFieldColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,7 +93,11 @@ fun LoginScreen(
     }
 
     Surface(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding(),
         color = MaterialTheme.colorScheme.background
     ) {
         Column(
@@ -101,11 +108,11 @@ fun LoginScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Brand Logo Header — matches the launcher icon (navy circle + app icon)
+            // Brand Logo Header
             Box(
                 modifier = Modifier
                     .size(76.dp)
-                    .background(color = NavyPrimary, shape = CircleShape),
+                    .background(color = MaterialTheme.colorScheme.primary, shape = CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
@@ -122,7 +129,7 @@ fun LoginScreen(
                 text = "LibriSmart",
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold,
-                color = NavyPrimary
+                color = MaterialTheme.colorScheme.primary
             )
 
             Text(
@@ -138,7 +145,7 @@ fun LoginScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(14.dp))
-                    .background(NavyPrimary.copy(alpha = 0.08f))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -151,7 +158,7 @@ fun LoginScreen(
                             selectedRole = "STUDENT"
                             viewModel.resetState()
                         },
-                    color = if (selectedRole == "STUDENT") NavyPrimary else Color.Transparent,
+                    color = if (selectedRole == "STUDENT") MaterialTheme.colorScheme.primary else Color.Transparent,
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Row(
@@ -162,7 +169,7 @@ fun LoginScreen(
                         Icon(
                             imageVector = Icons.Default.School,
                             contentDescription = null,
-                            tint = if (selectedRole == "STUDENT") Color.White else NavyPrimary,
+                            tint = if (selectedRole == "STUDENT") Color.White else MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -170,7 +177,7 @@ fun LoginScreen(
                             text = "Student",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = if (selectedRole == "STUDENT") FontWeight.Bold else FontWeight.Medium,
-                            color = if (selectedRole == "STUDENT") Color.White else NavyPrimary
+                            color = if (selectedRole == "STUDENT") Color.White else MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -184,7 +191,7 @@ fun LoginScreen(
                             selectedRole = "LIBRARIAN"
                             viewModel.resetState()
                         },
-                    color = if (selectedRole == "LIBRARIAN") NavyPrimary else Color.Transparent,
+                    color = if (selectedRole == "LIBRARIAN") MaterialTheme.colorScheme.primary else Color.Transparent,
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Row(
@@ -195,7 +202,7 @@ fun LoginScreen(
                         Icon(
                             imageVector = Icons.Default.AdminPanelSettings,
                             contentDescription = null,
-                            tint = if (selectedRole == "LIBRARIAN") Color.White else NavyPrimary,
+                            tint = if (selectedRole == "LIBRARIAN") Color.White else MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -203,7 +210,7 @@ fun LoginScreen(
                             text = "Librarian",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = if (selectedRole == "LIBRARIAN") FontWeight.Bold else FontWeight.Medium,
-                            color = if (selectedRole == "LIBRARIAN") Color.White else NavyPrimary
+                            color = if (selectedRole == "LIBRARIAN") Color.White else MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -274,7 +281,7 @@ fun LoginScreen(
                             Text(if (selectedRole == "LIBRARIAN") "librarian@librismart.edu" else "student@librismart.edu")
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.Email, contentDescription = null, tint = NavyPrimary)
+                            Icon(Icons.Default.Email, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                         },
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Email,
@@ -283,10 +290,7 @@ fun LoginScreen(
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = NavyPrimary,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outline
-                        )
+                        colors = libriSmartTextFieldColors()
                     )
 
                     Spacer(modifier = Modifier.height(14.dp))
@@ -300,13 +304,14 @@ fun LoginScreen(
                         },
                         label = { Text("Password") },
                         leadingIcon = {
-                            Icon(Icons.Default.Lock, contentDescription = null, tint = NavyPrimary)
+                            Icon(Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                         },
                         trailingIcon = {
                             IconButton(onClick = { passwordVisible = !passwordVisible }) {
                                 Icon(
                                     imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                    contentDescription = if (passwordVisible) "Hide password" else "Show password"
+                                    contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                                    tint = MaterialTheme.colorScheme.primary
                                 )
                             }
                         },
@@ -324,10 +329,7 @@ fun LoginScreen(
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = NavyPrimary,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outline
-                        )
+                        colors = libriSmartTextFieldColors()
                     )
 
                     Spacer(modifier = Modifier.height(22.dp))
@@ -344,7 +346,7 @@ fun LoginScreen(
                             .height(50.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = NavyPrimary
+                            containerColor = MaterialTheme.colorScheme.primary
                         )
                     ) {
                         if (uiState is AuthUiState.Loading) {
@@ -380,7 +382,7 @@ fun LoginScreen(
                         text = "Register Now",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,
-                        color = SageGreen
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             }

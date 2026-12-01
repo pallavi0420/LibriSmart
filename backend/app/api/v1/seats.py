@@ -214,7 +214,9 @@ async def get_interactive_seat_map(
                 qr_identifier=seat.qr_identifier,
                 seat_status=seat.status.value,
                 current_occupancy_state=state,
-                active_reservation_id=active_res.id if active_res else None
+                active_reservation_id=active_res.id if active_res else None,
+                reservation_start_time=active_res.start_time if active_res else None,
+                reservation_end_time=active_res.end_time if active_res else None
             )
         )
     return results

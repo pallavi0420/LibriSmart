@@ -19,6 +19,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.librismart.app.core.datastore.UserPreferencesManager
 import com.librismart.app.core.network.ApiClient
+import com.librismart.app.core.network.SessionManager
 import com.librismart.app.core.theme.LibriSmartTheme
 import com.librismart.app.data.repository.AnalyticsRepository
 import com.librismart.app.data.repository.AuthRepository
@@ -140,6 +141,17 @@ fun LibriSmartAppNavigation() {
     val isLoggedIn by authViewModel.isLoggedIn.collectAsState()
     val userRole by authViewModel.userRole.collectAsState()
 
+    // Listen for session expiration events across the entire app
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        SessionManager.sessionExpiredEvent.collect { message ->
+            authViewModel.notifySessionExpired(message)
+            android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_LONG).show()
+            navController.navigate(Screen.Login.route) {
+                popUpTo(0) { inclusive = true }
+            }
+        }
+    }
+
     // Determine initial destination dynamically based on stored session
     val startDestination = remember(isLoggedIn, userRole) {
         if (isLoggedIn) {
@@ -177,12 +189,17 @@ fun LibriSmartAppNavigation() {
             )
         }
 
-        // 2. Student Self-Registration Screen
+        // 2. Self-Registration Screen (Student & Librarian)
         composable(Screen.Register.route) {
             RegisterScreen(
                 viewModel = authViewModel,
-                onRegisterSuccess = {
-                    navController.navigate(Screen.StudentHome.route) {
+                onRegisterSuccess = { role ->
+                    val destination = if (role == "LIBRARIAN" || role == "ADMIN") {
+                        Screen.LibrarianDashboard.route
+                    } else {
+                        Screen.StudentHome.route
+                    }
+                    navController.navigate(destination) {
                         popUpTo(Screen.Register.route) { inclusive = true }
                         popUpTo(Screen.Login.route) { inclusive = true }
                     }

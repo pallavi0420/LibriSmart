@@ -65,6 +65,7 @@ import com.librismart.app.core.theme.AlertSuccess
 import com.librismart.app.core.theme.AlertWarning
 import com.librismart.app.core.theme.NavyPrimary
 import com.librismart.app.core.theme.SageGreen
+import com.librismart.app.core.theme.libriSmartTextFieldColors
 import com.librismart.app.data.remote.dto.BookLoanDto
 import com.librismart.app.data.repository.LoanRepository
 import kotlinx.coroutines.launch
@@ -198,7 +199,8 @@ fun IssueBookTab(
             label = { Text("Student ID Number or Email *") },
             leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(10.dp)
+            shape = RoundedCornerShape(10.dp),
+            colors = libriSmartTextFieldColors()
         )
 
         OutlinedTextField(
@@ -208,7 +210,8 @@ fun IssueBookTab(
             placeholder = { Text("e.g. BAR-350884-C01 or LS-...") },
             leadingIcon = { Icon(Icons.Default.QrCode, contentDescription = null) },
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(10.dp)
+            shape = RoundedCornerShape(10.dp),
+            colors = libriSmartTextFieldColors()
         )
 
         OutlinedTextField(
@@ -218,7 +221,8 @@ fun IssueBookTab(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             leadingIcon = { Icon(Icons.Default.Schedule, contentDescription = null) },
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(10.dp)
+            shape = RoundedCornerShape(10.dp),
+            colors = libriSmartTextFieldColors()
         )
 
         Button(
@@ -342,7 +346,8 @@ fun ProcessReturnTab(
             placeholder = { Text("e.g. BAR-350884-C01") },
             leadingIcon = { Icon(Icons.Default.QrCode, contentDescription = null) },
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(10.dp)
+            shape = RoundedCornerShape(10.dp),
+            colors = libriSmartTextFieldColors()
         )
 
         OutlinedTextField(
@@ -351,7 +356,8 @@ fun ProcessReturnTab(
             label = { Text("Physical Condition Notes (Optional)") },
             placeholder = { Text("e.g. Good condition, pages intact") },
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(10.dp)
+            shape = RoundedCornerShape(10.dp),
+            colors = libriSmartTextFieldColors()
         )
 
         Row(

@@ -64,6 +64,7 @@ import com.librismart.app.core.theme.AlertError
 import com.librismart.app.core.theme.AlertSuccess
 import com.librismart.app.core.theme.NavyPrimary
 import com.librismart.app.core.theme.SageGreen
+import com.librismart.app.core.theme.libriSmartTextFieldColors
 import com.librismart.app.data.remote.dto.BookCopyDto
 import com.librismart.app.data.remote.dto.BookDto
 import com.librismart.app.data.repository.BookRepository
@@ -184,9 +185,7 @@ fun ManageBooksScreen(
                         .padding(horizontal = 16.dp, vertical = 10.dp),
                     shape = RoundedCornerShape(12.dp),
                     singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = NavyPrimary
-                    )
+                    colors = libriSmartTextFieldColors()
                 )
 
                 when (val state = booksState) {
@@ -301,7 +300,8 @@ fun ManageBooksScreen(
                         label = { Text("Condition Notes (Optional)") },
                         placeholder = { Text("e.g. Brand new, Campus grant purchase") },
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(10.dp),
+                        colors = libriSmartTextFieldColors()
                     )
                 }
             },

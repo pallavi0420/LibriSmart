@@ -1,6 +1,7 @@
 package com.librismart.app.core.network
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import com.librismart.app.core.datastore.UserPreferencesManager
 import com.librismart.app.data.remote.api.AuthApiService
 import kotlinx.serialization.json.Json
@@ -34,8 +35,9 @@ object ApiClient {
             val preferencesManager = UserPreferencesManager(context.applicationContext)
             val authInterceptor = AuthInterceptor(preferencesManager)
 
+            val isDebuggable = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
             val loggingInterceptor = HttpLoggingInterceptor().apply {
-                level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
+                level = if (isDebuggable) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
             }
 
             val okHttpClient = OkHttpClient.Builder()

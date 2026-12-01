@@ -52,6 +52,7 @@ import com.librismart.app.core.network.NetworkResult
 import com.librismart.app.core.theme.AlertError
 import com.librismart.app.core.theme.NavyPrimary
 import com.librismart.app.core.theme.SageGreen
+import com.librismart.app.core.theme.libriSmartTextFieldColors
 import com.librismart.app.data.remote.dto.BookDto
 import com.librismart.app.data.remote.dto.CategoryDto
 import com.librismart.app.presentation.components.BookCoverCard
@@ -141,10 +142,7 @@ fun BookCatalogScreen(
                         .padding(horizontal = 16.dp, vertical = 10.dp),
                     shape = RoundedCornerShape(14.dp),
                     singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = NavyPrimary,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
-                    )
+                    colors = libriSmartTextFieldColors()
                 )
 
                 // Category & Availability Filter Row (Horizontally scrollable)

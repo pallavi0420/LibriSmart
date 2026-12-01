@@ -1,5 +1,6 @@
 # Android & Gradle
 .gradle/
+.gradle_home/
 build/
 app/build/
 *.iml
@@ -8,6 +9,10 @@ local.properties
 .cxx/
 *.apk
 *.aab
+*.keystore
+*.keystore.bak
+*.jks
+keystore.properties
 
 # Python & FastAPI
 __pycache__/

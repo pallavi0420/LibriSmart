@@ -3,6 +3,7 @@ package com.librismart.app.data.repository
 import com.librismart.app.core.datastore.UserPreferencesManager
 import com.librismart.app.core.network.NetworkResult
 import com.librismart.app.data.remote.api.AuthApiService
+import com.librismart.app.data.remote.dto.LibrarianRegisterRequestDto
 import com.librismart.app.data.remote.dto.LoginRequestDto
 import com.librismart.app.data.remote.dto.MessageResponseDto
 import com.librismart.app.data.remote.dto.StudentRegisterRequestDto
@@ -51,6 +52,31 @@ class AuthRepository(
         return withContext(Dispatchers.IO) {
             try {
                 val response = authApiService.register(request)
+                if (response.isSuccessful && response.body() != null) {
+                    val tokenData = response.body()!!
+                    preferencesManager.saveAuthSession(
+                        accessToken = tokenData.accessToken,
+                        refreshToken = tokenData.refreshToken,
+                        role = tokenData.role,
+                        userId = tokenData.userId,
+                        email = tokenData.email,
+                        fullName = tokenData.fullName
+                    )
+                    NetworkResult.Success(tokenData)
+                } else {
+                    val errorMsg = parseErrorMessage(response.errorBody()?.string())
+                    NetworkResult.Error(errorMsg, response.code())
+                }
+            } catch (e: Exception) {
+                NetworkResult.Error("Network error: ${e.localizedMessage ?: "Registration failed"}")
+            }
+        }
+    }
+
+    suspend fun registerLibrarian(request: LibrarianRegisterRequestDto): NetworkResult<TokenResponseDto> {
+        return withContext(Dispatchers.IO) {
+            try {
+                val response = authApiService.registerLibrarian(request)
                 if (response.isSuccessful && response.body() != null) {
                     val tokenData = response.body()!!
                     preferencesManager.saveAuthSession(

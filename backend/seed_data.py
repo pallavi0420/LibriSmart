@@ -111,6 +111,12 @@ def seed():
 
                 print(f"[+] Seeded User: {email} ({role.value})", flush=True)
                 seeded_users += 1
+            else:
+                # Ensure the existing account has the correct password and is active
+                existing.hashed_password = get_password_hash(password)
+                existing.is_active = True
+                existing.is_verified = True
+                print(f"[*] Updated Credentials for: {email}", flush=True)
 
         # 2. Seed Book Categories
         categories_data = [

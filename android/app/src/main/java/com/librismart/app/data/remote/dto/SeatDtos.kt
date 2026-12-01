@@ -26,7 +26,9 @@ data class StudySeatDto(
     @SerialName("qr_identifier") val qrIdentifier: String,
     @SerialName("seat_status") val seatStatus: String,
     @SerialName("current_occupancy_state") val currentOccupancyState: String, // "AVAILABLE", "OCCUPIED", "RESERVED", "MAINTENANCE"
-    @SerialName("active_reservation_id") val activeReservationId: String? = null
+    @SerialName("active_reservation_id") val activeReservationId: String? = null,
+    @SerialName("reservation_start_time") val reservationStartTime: String? = null,
+    @SerialName("reservation_end_time") val reservationEndTime: String? = null
 )
 
 @Serializable

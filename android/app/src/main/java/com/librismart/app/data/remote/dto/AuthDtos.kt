@@ -21,6 +21,15 @@ data class StudentRegisterRequestDto(
 )
 
 @Serializable
+data class LibrarianRegisterRequestDto(
+    @SerialName("email") val email: String,
+    @SerialName("password") val password: String,
+    @SerialName("staff_id_number") val staffIdNumber: String,
+    @SerialName("full_name") val fullName: String,
+    @SerialName("designation") val designation: String? = "Librarian"
+)
+
+@Serializable
 data class TokenResponseDto(
     @SerialName("access_token") val accessToken: String,
     @SerialName("refresh_token") val refreshToken: String,

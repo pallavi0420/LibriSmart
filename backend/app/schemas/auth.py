@@ -12,6 +12,14 @@ class StudentRegisterRequest(BaseModel):
     phone_number: Optional[str] = Field(None, max_length=20)
 
 
+class LibrarianRegisterRequest(BaseModel):
+    email: EmailStr
+    password: str = Field(..., min_length=8, description="Password must be at least 8 characters")
+    staff_id_number: str = Field(..., min_length=3, max_length=50)
+    full_name: str = Field(..., min_length=2, max_length=150)
+    designation: Optional[str] = Field("Librarian", min_length=2, max_length=100)
+
+
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str

@@ -3,6 +3,7 @@ package com.librismart.app.presentation.auth
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.librismart.app.core.network.NetworkResult
+import com.librismart.app.data.remote.dto.LibrarianRegisterRequestDto
 import com.librismart.app.data.remote.dto.StudentRegisterRequestDto
 import com.librismart.app.data.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -93,8 +94,32 @@ class AuthViewModel(
         }
     }
 
+    fun registerLibrarian(request: LibrarianRegisterRequestDto) {
+        viewModelScope.launch {
+            _uiState.value = AuthUiState.Loading
+            when (val result = authRepository.registerLibrarian(request)) {
+                is NetworkResult.Success -> {
+                    _uiState.value = AuthUiState.Success(
+                        role = result.data.role,
+                        fullName = result.data.fullName
+                    )
+                }
+                is NetworkResult.Error -> {
+                    _uiState.value = AuthUiState.Error(result.message)
+                }
+                is NetworkResult.Loading -> {
+                    _uiState.value = AuthUiState.Loading
+                }
+            }
+        }
+    }
+
     fun resetState() {
         _uiState.value = AuthUiState.Idle
+    }
+
+    fun notifySessionExpired(message: String = "Your session has expired. Please sign in again.") {
+        _uiState.value = AuthUiState.Error(message)
     }
 
     fun logout() {

@@ -28,6 +28,8 @@ class StudySeatResponse(BaseModel):
     seat_status: str
     current_occupancy_state: str  # "AVAILABLE", "OCCUPIED", "RESERVED", "MAINTENANCE"
     active_reservation_id: Optional[str] = None
+    reservation_start_time: Optional[datetime] = None
+    reservation_end_time: Optional[datetime] = None
 
     class Config:
         from_attributes = True

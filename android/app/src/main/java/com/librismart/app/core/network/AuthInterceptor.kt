@@ -25,6 +25,21 @@ class AuthInterceptor(
         requestBuilder.addHeader("Accept", "application/json")
         requestBuilder.addHeader("Content-Type", "application/json")
 
-        return chain.proceed(requestBuilder.build())
+        val response = chain.proceed(requestBuilder.build())
+
+        // Check if token has expired or session is invalid (HTTP 401 Unauthorized)
+        if (response.code == 401) {
+            val urlPath = chain.request().url.encodedPath
+            val isAuthEndpoint = urlPath.contains("/auth/login") || urlPath.contains("/auth/register")
+            if (!isAuthEndpoint && !token.isNullOrBlank()) {
+                // Clear expired tokens so local state reflects unauthenticated status
+                runBlocking {
+                    preferencesManager.clearSession()
+                }
+                SessionManager.triggerSessionExpired("Your session has expired. Please sign in again.")
+            }
+        }
+
+        return response
     }
 }
