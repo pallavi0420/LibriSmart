@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.EventSeat
 import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -46,21 +48,40 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.librismart.app.core.network.NetworkResult
 import com.librismart.app.core.theme.AlertWarning
 import com.librismart.app.core.theme.NavyPrimary
 import com.librismart.app.core.theme.SageGreen
 import com.librismart.app.presentation.auth.AuthViewModel
+import com.librismart.app.presentation.librarian.analytics.LibraryAnalyticsViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LibrarianDashboardScreen(
     viewModel: AuthViewModel,
+    analyticsViewModel: LibraryAnalyticsViewModel,
     onLogout: () -> Unit,
     onNavigateToManageBooks: () -> Unit = {},
     onNavigateToCirculationDesk: () -> Unit = {},
-    onNavigateToAnalytics: () -> Unit = {}
+    onNavigateToAnalytics: () -> Unit = {},
+    onNavigateToStudentDirectory: () -> Unit = {}
 ) {
     val fullName by viewModel.fullName.collectAsState()
+    val analyticsState by analyticsViewModel.analyticsState.collectAsState()
+
+    LaunchedEffect(Unit) {
+        analyticsViewModel.loadDashboardAnalytics()
+    }
+
+    val liveStats = (analyticsState as? NetworkResult.Success)?.data
+    val totalTitlesText = liveStats?.totalBooks?.toString() ?: "--"
+    val activeLoansText = liveStats?.issuedCopies?.toString() ?: "--"
+    val occupiedSeatsText = if (liveStats != null) {
+        "${liveStats.occupiedStudySpots + liveStats.reservedStudySpots} / ${liveStats.totalStudySpots}"
+    } else {
+        "-- / --"
+    }
+    val overdueBooksText = liveStats?.overdueLoans?.toString() ?: "--"
 
     Scaffold(
         topBar = {
@@ -83,6 +104,13 @@ fun LibrarianDashboardScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { analyticsViewModel.loadDashboardAnalytics() }) {
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = "Refresh",
+                            tint = MaterialTheme.colorScheme.surface
+                        )
+                    }
                     IconButton(onClick = {
                         viewModel.logout()
                         onLogout()
@@ -159,14 +187,14 @@ fun LibrarianDashboardScreen(
                     MetricCard(
                         modifier = Modifier.weight(1f),
                         icon = Icons.Default.LibraryBooks,
-                        value = "1,420",
+                        value = totalTitlesText,
                         label = "Total Titles"
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     MetricCard(
                         modifier = Modifier.weight(1f),
                         icon = Icons.Default.AssignmentTurnedIn,
-                        value = "38",
+                        value = activeLoansText,
                         label = "Active Loans"
                     )
                 }
@@ -177,14 +205,14 @@ fun LibrarianDashboardScreen(
                     MetricCard(
                         modifier = Modifier.weight(1f),
                         icon = Icons.Default.EventSeat,
-                        value = "45 / 100",
-                        label = "Occupied Seats"
+                        value = occupiedSeatsText,
+                        label = "Seats In Use"
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     MetricCard(
                         modifier = Modifier.weight(1f),
                         icon = Icons.Default.BookmarkRemove,
-                        value = "4",
+                        value = overdueBooksText,
                         label = "Overdue Books"
                     )
                 }
@@ -220,26 +248,10 @@ fun LibrarianDashboardScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 AdminToolCard(
-                    icon = Icons.Default.BarChart,
-                    title = "Library Analytics & Reports",
-                    subtitle = "Circulation velocity, category breakdown & occupancy metrics",
-                    onClick = onNavigateToAnalytics
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                AdminToolCard(
-                    icon = Icons.Default.EventSeat,
-                    title = "Study Space & Seat Map Controls",
-                    subtitle = "Block maintenance spots & monitor zone noise policies"
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                AdminToolCard(
                     icon = Icons.Default.People,
                     title = "Student Directory & Fines",
-                    subtitle = "Review borrowing limits & record counter payments"
+                    subtitle = "Review borrowing limits & record counter payments",
+                    onClick = onNavigateToStudentDirectory
                 )
             }
         }

@@ -37,6 +37,7 @@ import com.librismart.app.presentation.librarian.circulation.CirculationDeskScre
 import com.librismart.app.presentation.librarian.dashboard.LibrarianDashboardScreen
 import com.librismart.app.presentation.librarian.inventory.AddEditBookScreen
 import com.librismart.app.presentation.librarian.inventory.ManageBooksScreen
+import com.librismart.app.presentation.librarian.students.StudentDirectoryScreen
 import com.librismart.app.presentation.navigation.Screen
 import com.librismart.app.presentation.notification.NotificationCenterScreen
 import com.librismart.app.presentation.notification.NotificationViewModel
@@ -183,16 +184,18 @@ fun LibriSmartAppNavigation() {
                         popUpTo(Screen.Login.route) { inclusive = true }
                     }
                 },
-                onNavigateToRegister = {
-                    navController.navigate(Screen.Register.route)
+                onNavigateToRegister = { role ->
+                    navController.navigate(Screen.Register.createRoute(role))
                 }
             )
         }
 
         // 2. Self-Registration Screen (Student & Librarian)
-        composable(Screen.Register.route) {
+        composable(Screen.Register.route) { backStackEntry ->
+            val initialRole = backStackEntry.arguments?.getString("role") ?: "STUDENT"
             RegisterScreen(
                 viewModel = authViewModel,
+                initialRole = initialRole,
                 onRegisterSuccess = { role ->
                     val destination = if (role == "LIBRARIAN" || role == "ADMIN") {
                         Screen.LibrarianDashboard.route
@@ -245,6 +248,7 @@ fun LibriSmartAppNavigation() {
         composable(Screen.LibrarianDashboard.route) {
             LibrarianDashboardScreen(
                 viewModel = authViewModel,
+                analyticsViewModel = libraryAnalyticsViewModel,
                 onLogout = {
                     navController.navigate(Screen.Login.route) {
                         popUpTo(Screen.LibrarianDashboard.route) { inclusive = true }
@@ -259,6 +263,19 @@ fun LibriSmartAppNavigation() {
                 onNavigateToAnalytics = {
                     libraryAnalyticsViewModel.loadDashboardAnalytics()
                     navController.navigate(Screen.LibraryAnalytics.route)
+                },
+                onNavigateToStudentDirectory = {
+                    navController.navigate(Screen.StudentDirectory.route)
+                }
+            )
+        }
+
+        // 4b. Librarian Student Directory & Fines
+        composable(Screen.StudentDirectory.route) {
+            StudentDirectoryScreen(
+                loanRepository = loanRepository,
+                onNavigateBack = {
+                    navController.popBackStack()
                 }
             )
         }

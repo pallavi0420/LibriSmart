@@ -77,6 +77,10 @@ import com.librismart.app.core.theme.AlertError
 import com.librismart.app.core.theme.AlertSuccess
 import com.librismart.app.core.theme.NavyPrimary
 import com.librismart.app.core.theme.SageGreen
+import com.librismart.app.core.theme.SeatAvailable
+import com.librismart.app.core.theme.SeatMaintenance
+import com.librismart.app.core.theme.SeatOccupied
+import com.librismart.app.core.theme.SeatReserved
 import com.librismart.app.data.remote.dto.FloorDto
 import com.librismart.app.data.remote.dto.OccupancyDto
 import com.librismart.app.data.remote.dto.SeatReservationDto
@@ -479,7 +483,12 @@ fun SeatReservationScreen(
                 Icon(
                     imageVector = if (isMySeat) Icons.Default.CheckCircle else Icons.Default.EventSeat,
                     contentDescription = null,
-                    tint = if (isMySeat) SageGreen else if (seat.currentOccupancyState == "OCCUPIED") AlertError else Color(0xFF1976D2),
+                    tint = when {
+                        isMySeat -> SeatAvailable
+                        seat.currentOccupancyState == "OCCUPIED" -> SeatOccupied
+                        seat.currentOccupancyState == "RESERVED" -> SeatReserved
+                        else -> SeatMaintenance
+                    },
                     modifier = Modifier.size(36.dp)
                 )
             },
@@ -552,6 +561,12 @@ fun SeatReservationScreen(
                             } else {
                                 "You are currently checked in to this desk."
                             },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else if (seat.currentOccupancyState == "MAINTENANCE") {
+                        Text(
+                            text = "This desk is currently under maintenance and unavailable. Please select an available desk highlighted in green.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -925,10 +940,10 @@ fun InteractiveSeatMapTab(
                     horizontalArrangement = Arrangement.SpaceAround,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    LegendItem(color = AlertSuccess, label = "Available")
-                    LegendItem(color = AlertError, label = "Occupied")
-                    LegendItem(color = Color(0xFF1976D2), label = "Reserved")
-                    LegendItem(color = Color.Gray, label = "Blocked")
+                    LegendItem(color = SeatAvailable, label = "Available")
+                    LegendItem(color = SeatOccupied, label = "Occupied")
+                    LegendItem(color = SeatReserved, label = "Reserved")
+                    LegendItem(color = SeatMaintenance, label = "Maintenance")
                 }
             }
         }
@@ -1021,14 +1036,14 @@ fun DeskNodeComposable(
     onClick: () -> Unit
 ) {
     val state = seat.currentOccupancyState
-    val isAvailable = state == "AVAILABLE"
 
     val statusColor = when {
-        isUserSeat -> AlertSuccess
-        state == "AVAILABLE" -> AlertSuccess
-        state == "OCCUPIED" -> AlertError
-        state == "RESERVED" -> Color(0xFF1976D2) // Blue
-        else -> Color.Gray
+        isUserSeat -> SeatAvailable
+        state == "AVAILABLE" -> SeatAvailable
+        state == "OCCUPIED" -> SeatOccupied
+        state == "RESERVED" -> SeatReserved
+        state == "MAINTENANCE" -> SeatMaintenance
+        else -> SeatMaintenance
     }
 
     Card(
@@ -1036,14 +1051,14 @@ fun DeskNodeComposable(
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .border(
-                width = if (isUserSeat) 2.dp else if (isAvailable) 1.5.dp else 1.dp,
-                color = if (isUserSeat) AlertSuccess else if (isAvailable) AlertSuccess.copy(alpha = 0.6f) else MaterialTheme.colorScheme.outlineVariant,
+                width = if (isUserSeat) 2.dp else 1.5.dp,
+                color = if (isUserSeat) SeatAvailable else statusColor.copy(alpha = 0.7f),
                 shape = RoundedCornerShape(12.dp)
             )
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
-            containerColor = statusColor.copy(alpha = if (isUserSeat) 0.20f else 0.10f)
+            containerColor = statusColor.copy(alpha = if (isUserSeat) 0.22f else 0.16f)
         )
     ) {
         Column(

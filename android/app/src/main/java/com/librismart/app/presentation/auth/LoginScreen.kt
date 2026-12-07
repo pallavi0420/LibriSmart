@@ -75,7 +75,7 @@ import com.librismart.app.core.theme.libriSmartTextFieldColors
 fun LoginScreen(
     viewModel: AuthViewModel,
     onLoginSuccess: (role: String) -> Unit,
-    onNavigateToRegister: () -> Unit
+    onNavigateToRegister: (role: String) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val focusManager = LocalFocusManager.current
@@ -377,7 +377,7 @@ fun LoginScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                TextButton(onClick = onNavigateToRegister) {
+                TextButton(onClick = { onNavigateToRegister(selectedRole) }) {
                     Text(
                         text = "Register Now",
                         style = MaterialTheme.typography.bodyMedium,

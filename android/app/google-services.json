@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "115839679313",
+    "project_id": "librismart-fc707",
+    "storage_bucket": "librismart-fc707.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:115839679313:android:6517463965c3a720ae7170",
+        "android_client_info": {
+          "package_name": "com.librismart.app.debug"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxg1_8ivnka-Q0QKFeUPd1ZZgV2-xlwqI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

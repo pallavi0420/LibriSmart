@@ -29,10 +29,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.librismart.app.core.theme.AlertError
-import com.librismart.app.core.theme.AlertSuccess
 import com.librismart.app.core.theme.AlertWarning
 import com.librismart.app.core.theme.NavyPrimary
 import com.librismart.app.core.theme.SageGreen
+import com.librismart.app.core.theme.SeatAvailable
+import com.librismart.app.core.theme.SeatMaintenance
+import com.librismart.app.core.theme.SeatOccupied
+import com.librismart.app.core.theme.SeatReserved
 import com.librismart.app.data.remote.dto.OccupancyDto
 
 @Composable
@@ -82,31 +85,6 @@ fun OccupancyGaugeCard(
                         )
                     }
                 }
-
-                // Percentage Badge
-                Box(
-                    modifier = Modifier
-                        .background(
-                            color = when {
-                                occupancy.occupancyPercentage >= 80 -> AlertError.copy(alpha = 0.12f)
-                                occupancy.occupancyPercentage >= 50 -> AlertWarning.copy(alpha = 0.12f)
-                                else -> AlertSuccess.copy(alpha = 0.12f)
-                            },
-                            shape = RoundedCornerShape(8.dp)
-                        )
-                        .padding(horizontal = 10.dp, vertical = 5.dp)
-                ) {
-                    Text(
-                        text = "${occupancy.occupancyPercentage}% Occupied",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = when {
-                            occupancy.occupancyPercentage >= 80 -> AlertError
-                            occupancy.occupancyPercentage >= 50 -> AlertWarning
-                            else -> AlertSuccess
-                        }
-                    )
-                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -136,22 +114,22 @@ fun OccupancyGaugeCard(
                 OccupancyMiniStat(
                     label = "Available",
                     value = occupancy.availableSpots.toString(),
-                    color = AlertSuccess
+                    color = SeatAvailable
                 )
                 OccupancyMiniStat(
                     label = "Occupied",
                     value = occupancy.occupiedSpots.toString(),
-                    color = AlertError
+                    color = SeatOccupied
                 )
                 OccupancyMiniStat(
                     label = "Reserved",
                     value = occupancy.reservedSpots.toString(),
-                    color = Color(0xFF1976D2) // Blue
+                    color = SeatReserved
                 )
                 OccupancyMiniStat(
-                    label = "Blocked",
+                    label = "Maintenance",
                     value = occupancy.maintenanceSpots.toString(),
-                    color = Color.Gray
+                    color = SeatMaintenance
                 )
             }
         }

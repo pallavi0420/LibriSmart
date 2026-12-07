@@ -69,12 +69,13 @@ import com.librismart.app.data.remote.dto.StudentRegisterRequestDto
 @Composable
 fun RegisterScreen(
     viewModel: AuthViewModel,
+    initialRole: String = "STUDENT",
     onRegisterSuccess: (role: String) -> Unit,
     onNavigateToLogin: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
-    var selectedRole by remember { mutableStateOf("STUDENT") }
+    val selectedRole = if (initialRole.equals("LIBRARIAN", ignoreCase = true)) "LIBRARIAN" else "STUDENT"
 
     // Common fields
     var fullName by remember { mutableStateOf("") }
@@ -130,86 +131,6 @@ fun RegisterScreen(
             )
 
             Spacer(modifier = Modifier.height(18.dp))
-
-            // Role Selector Tab: Student vs Librarian
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(
-                        color = MaterialTheme.colorScheme.surfaceVariant,
-                        shape = RoundedCornerShape(12.dp)
-                    )
-                    .padding(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                // Student Role Option
-                Surface(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable {
-                            selectedRole = "STUDENT"
-                            viewModel.resetState()
-                        },
-                    color = if (selectedRole == "STUDENT") MaterialTheme.colorScheme.primary else Color.Transparent,
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(vertical = 10.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.School,
-                            contentDescription = null,
-                            tint = if (selectedRole == "STUDENT") Color.White else MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Student",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = if (selectedRole == "STUDENT") FontWeight.Bold else FontWeight.Medium,
-                            color = if (selectedRole == "STUDENT") Color.White else MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-
-                // Librarian Role Option
-                Surface(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable {
-                            selectedRole = "LIBRARIAN"
-                            viewModel.resetState()
-                        },
-                    color = if (selectedRole == "LIBRARIAN") MaterialTheme.colorScheme.primary else Color.Transparent,
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(vertical = 10.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AdminPanelSettings,
-                            contentDescription = null,
-                            tint = if (selectedRole == "LIBRARIAN") Color.White else MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Librarian / Staff",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = if (selectedRole == "LIBRARIAN") FontWeight.Bold else FontWeight.Medium,
-                            color = if (selectedRole == "LIBRARIAN") Color.White else MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
 
             // Error Banner
             if (uiState is AuthUiState.Error) {
