@@ -418,7 +418,7 @@ fun ActiveLoanCard(
                             color = AlertError
                         )
                         Text(
-                            text = "$${loan.fineAmountCents / 100.0}0",
+                            text = "₹${"%.2f".format(loan.fineAmountCents / 100.0)}",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = AlertError
@@ -601,7 +601,7 @@ fun FinesTabContent(
 
         is NetworkResult.Success -> {
             val fines = state.data
-            val pendingTotalCents = fines.filter { it.status == "PENDING" }.sumOf { it.amountCents }
+            val pendingTotalCents = fines.filter { it.status == "UNPAID" || it.status == "PENDING" }.sumOf { it.amountCents }
 
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -626,7 +626,7 @@ fun FinesTabContent(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = if (pendingTotalCents > 0) "$${pendingTotalCents / 100.0}0 Outstanding" else "Zero Outstanding Fines • In Good Standing",
+                                text = if (pendingTotalCents > 0) "₹${"%.2f".format(pendingTotalCents / 100.0)} Outstanding" else "Zero Outstanding Fines • In Good Standing",
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = if (pendingTotalCents > 0) AlertError else SageGreen

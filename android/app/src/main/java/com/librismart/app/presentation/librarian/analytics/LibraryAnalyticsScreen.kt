@@ -290,7 +290,7 @@ fun LibraryAnalyticsScreen(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                         Text(
-                                            text = "\$${String.format("%.2f", data.totalFinesCollectedCents / 100.0)}",
+                                            text = "₹${String.format("%.2f", data.totalFinesCollectedCents / 100.0)}",
                                             style = MaterialTheme.typography.titleLarge,
                                             fontWeight = FontWeight.Bold,
                                             color = AlertSuccess
@@ -304,7 +304,7 @@ fun LibraryAnalyticsScreen(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                         Text(
-                                            text = "\$${String.format("%.2f", data.totalFinesUnpaidCents / 100.0)}",
+                                            text = "₹${String.format("%.2f", data.totalFinesUnpaidCents / 100.0)}",
                                             style = MaterialTheme.typography.titleLarge,
                                             fontWeight = FontWeight.Bold,
                                             color = if (data.totalFinesUnpaidCents > 0) AlertError else NavyPrimary

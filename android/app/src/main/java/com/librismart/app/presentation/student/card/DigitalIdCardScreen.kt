@@ -441,7 +441,7 @@ fun StudentMembershipCard(card: DigitalStudentCardDto) {
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (card.unpaidFinesCents == 0) "Zero Fines Due" else "Fines: \$${String.format("%.2f", card.unpaidFinesCents / 100.0)}",
+                        text = if (card.unpaidFinesCents == 0) "Zero Fines Due" else "Fines: ₹${String.format("%.2f", card.unpaidFinesCents / 100.0)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold

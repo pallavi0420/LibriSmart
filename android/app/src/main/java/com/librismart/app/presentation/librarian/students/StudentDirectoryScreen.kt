@@ -118,7 +118,7 @@ fun StudentDirectoryScreen(
                         loanId = f.getString("loanId") ?: "",
                         bookTitle = f.getString("bookTitle") ?: "Overdue Book",
                         amountCents = cents,
-                        amountDisplay = "$${"%.2f".format(cents / 100.0)}",
+                        amountDisplay = "₹${"%.2f".format(cents / 100.0)}",
                         daysOverdue = (f.getLong("daysOverdue") ?: 0L).toInt(),
                         status = f.getString("status") ?: "UNPAID",
                         waiverReason = f.getString("waiverReason"),
@@ -345,7 +345,7 @@ private fun StudentDirectoryCard(
                 ) {
                     Text(
                         text = if (student.totalUnpaidCents > 0) {
-                            "Due $${"%.2f".format(student.totalUnpaidCents / 100.0)}"
+                            "Due ₹${"%.2f".format(student.totalUnpaidCents / 100.0)}"
                         } else {
                             "Clear"
                         },

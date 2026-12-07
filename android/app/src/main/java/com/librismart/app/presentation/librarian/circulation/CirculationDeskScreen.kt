@@ -342,7 +342,7 @@ fun ProcessReturnTab(
         OutlinedTextField(
             value = barcode,
             onValueChange = { barcode = it },
-            label = { Text("Scan / Enter Copy Barcode *") },
+            label = { Text("Enter Copy Barcode *") },
             placeholder = { Text("e.g. BAR-350884-C01") },
             leadingIcon = { Icon(Icons.Default.QrCode, contentDescription = null) },
             modifier = Modifier.fillMaxWidth(),
@@ -453,7 +453,7 @@ fun ProcessReturnTab(
                                     color = AlertError
                                 )
                                 Text(
-                                    text = "Amount: $${loan.fineAmountCents / 100.0}0 (${loan.daysOverdue} days overdue)",
+                                    text = "Amount: ₹${"%.2f".format(loan.fineAmountCents / 100.0)} (${loan.daysOverdue} days overdue)",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = AlertError
                                 )

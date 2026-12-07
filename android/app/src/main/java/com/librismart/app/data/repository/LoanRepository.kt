@@ -258,7 +258,7 @@ class LoanRepository(
                 val returnDate = LocalDate.now()
                 val dueDate = LocalDate.parse((loanDoc.getString("dueDate") ?: returnDate.toString()).take(10))
                 val daysOverdue = ChronoUnit.DAYS.between(dueDate, returnDate).toInt().coerceAtLeast(0)
-                val fineCents = daysOverdue * 100
+                val fineCents = daysOverdue * 1000
 
                 loanDoc.reference.update(
                     mapOf(
@@ -333,7 +333,7 @@ class LoanRepository(
                         loanId = doc.getString("loanId") ?: "",
                         bookTitle = doc.getString("bookTitle") ?: "",
                         amountCents = cents,
-                        amountDisplay = "$${"%.2f".format(cents / 100.0)}",
+                        amountDisplay = "₹${"%.2f".format(cents / 100.0)}",
                         daysOverdue = (doc.getLong("daysOverdue") ?: 0L).toInt(),
                         status = doc.getString("status") ?: "UNPAID",
                         waiverReason = doc.getString("waiverReason"),
@@ -421,7 +421,7 @@ class LoanRepository(
             maxRenewalsAllowed = (getLong("maxRenewalsAllowed") ?: 2L).toInt(),
             isOverdue = daysOverdue > 0,
             daysOverdue = daysOverdue,
-            fineAmountCents = daysOverdue * 100
+            fineAmountCents = daysOverdue * 1000
         )
     }
 }
